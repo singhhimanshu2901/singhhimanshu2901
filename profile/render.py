@@ -820,8 +820,8 @@ def achievements(achs, sample):
 def coding():
     W, H = 1280, 300
     P = [
-        ("leetcode", "LeetCode", "450+", "singhhimanshu2901", .55, TANG),
-        ("codechef", "CodeChef", "307", "problems solved", .62, BLUSH),
+        ("leetcode", "LeetCode", "450+", "problems solved", .55, TANG),
+        ("codechef", "CodeChef", "300+", "problems solved", .62, BLUSH),
         ("hackerrank", "HackerRank", "3-star badges", "Himanshu2901", .60, BUTTER),
     ]
     body = card(W, H, "Competitive Programming", "LEETCODE · CODECHEF · HACKERRANK")
