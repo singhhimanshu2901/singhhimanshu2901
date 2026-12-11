@@ -816,16 +816,16 @@ def achievements(achs, sample):
            "@keyframes spin{0%,90%,100%{transform:scaleX(1)}93%{transform:scaleX(-1)}96%{transform:scaleX(1)}}")
     doc("09-achievements.svg", W, H, body, css, fonts=("b7", "mo"))
 
-
-# ─────────── 10 · CORE FOCUS AREAS (coloured cards) ───────────
+# ─────────── 10 · COMPETITIVE PROGRAMMING (3 platforms, without GFG) ───────────
 def coding():
     W, H = 1280, 300
-    P = [("openjdk", "DSA & Core", "Java", "problem solving", .65, TANG),
-         ("googlegemini", "AI & ML", "RAG", "LLMs · XAI · CV", .55, BLUSH),
-         ("react", "Full Stack", "MERN", "React · Vite · Node", .75, SAGE),
-         ("nodedotjs", "Products", "SaaS", "automation & APIs", .60, BUTTER)]
-    body = card(W, H, "Core Focus Areas", "GOALS FOR 2026")
-    w = (W - 64 - 3 * 16) / 4
+    P = [
+        ("leetcode", "LeetCode", "450+", "singhhimanshu2901", .55, TANG),
+        ("codechef", "CodeChef", "307", "problems solved", .62, BLUSH),
+        ("hackerrank", "HackerRank", "3-star badges", "Himanshu2901", .60, BUTTER),
+    ]
+    body = card(W, H, "Competitive Programming", "LEETCODE · CODECHEF · HACKERRANK")
+    w = (W - 64 - 2 * 16) / 3
     for k, (slug, name, num, lab, fr, col) in enumerate(P):
         x = 32 + k * (w + 16)
         body += (f'<defs><linearGradient id="cc{k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{shade(col, 1.15)}"/><stop offset="1" stop-color="{col}"/></linearGradient>'
@@ -843,7 +843,6 @@ def coding():
                  f'<rect x="{x + 20:.0f}" y="250" width="{(w - 40) * fr:.0f}" height="7" rx="3.5" fill="{INK}" class="grow" style="animation-delay:{.6 + k * .1:.2f}s"/></g></g>')
     css = ".hover{animation:hover 5s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-5px)}}"
     doc("10-coding.svg", W, H, body, css, fonts=("b7", "b8", "mo"))
-
 
 # ─────────── 11 · PINNED PROJECT CARDS ───────────
 REPOS = [
@@ -891,7 +890,15 @@ def repos():
 
 
 # ─────────── 12 · CONNECT buttons + footer ───────────
-LINKS = [("gmail", "Email"), ("linkedin", "LinkedIn"), ("github", "GitHub")]
+LINKS = [
+    ("gmail", "Email"),
+    ("linkedin", "LinkedIn"),
+    ("github", "GitHub"),
+    ("leetcode", "LeetCode"),
+    ("codechef", "CodeChef"),
+    ("geeksforgeeks", "GFG"),
+    ("hackerrank", "HackerRank"),
+]
 
 
 def connect():
