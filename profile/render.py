@@ -188,8 +188,8 @@ def load_stats():
             p = .55 + .3 * math.sin(k / 38) + (.12 if d.weekday() < 5 else -.25)
             days.append((d.isoformat(), (rnd.randint(1, 5) + (rnd.randint(0, 16) if rnd.random() < .22 else 0)) if rnd.random() < p else 0))
         tot = sum(c for _, c in days[-365:])
-        langs = [("JavaScript", 8e5, "#f1e05a"), ("Java", 6e5, "#b07219"), ("Python", 5e5, "#3572A5"),
-                 ("HTML", 2e5, "#e34c26"), ("CSS", 1.5e5, "#563d7c")]
+        langs = [("Python", 8e5, "#3572A5"), ("TypeScript", 6e5, "#3178c6"), ("JavaScript", 5e5, "#f1e05a"),
+                 ("Java", 4e5, "#b07219"), ("HTML", 2e5, "#e34c26")]
         return dict(days=days, total=tot, commits=int(tot * .82), prs=20, issues=10, repos=15, stars=25, followers=30,
                     contributed=5, years=2, langs=langs, sample=True)
 
@@ -385,7 +385,7 @@ def about(avatar_src):
         ("in", "What do you build?"),
         ("out", "AI-powered products, SaaS platforms, automation workflows & full-stack web apps."),
         ("in", "Tech you reach for?"),
-        ("out", "Java · Python · JavaScript · React · Vite · Node.js · Express · MongoDB · MySQL"),
+        ("out", "Java · Python · JavaScript · TypeScript · React · Vite · Node.js · Express · MongoDB"),
         ("in", "And right now?"),
         ("out", "Strengthening DSA in Java while exploring ML, RAG, XAI & scalable AI startups."),
     ]
@@ -434,9 +434,9 @@ def about(avatar_src):
 
 # ─────────── 03 · TECH STACK on spinning 3D rings ───────────
 RINGS = [
-    ("LANGUAGES & FRONTEND", ["openjdk", "python", "javascript", "html5", "css", "react", "vite"], 1),
-    ("BACKEND & DATABASES", ["nodedotjs", "express", "mongodb", "mysql"], -1),
-    ("AI / ML · TOOLS · AUTOMATION", ["googlegemini", "langchain", "ollama", "git", "github", "githubactions"], 1),
+    ("LANGUAGES & FRONTEND", ["openjdk", "python", "javascript", "typescript", "html5", "css", "react", "vite"], 1),
+    ("BACKEND & DATABASES", ["nodedotjs", "express", "fastapi", "mongodb", "mysql"], -1),
+    ("AI / ML · TOOLS · AUTOMATION", ["googlegemini", "langchain", "ollama", "docker", "git", "github", "githubactions"], 1),
 ]
 
 
@@ -836,19 +836,23 @@ def coding():
                  f'<g clip-path="url(#ck{k})"><g opacity=".14" transform="rotate(-14 {x + w - 50:.0f} 200)">{icon(slug, round(x + w - 120), 130, 130, INK)}</g>'
                  f'<rect x="{x:.0f}" y="78" width="{w * .5:.0f}" height="196" fill="url(#sh)" class="shine" style="animation-delay:{k * .8:.1f}s"/></g>'
                  f'<rect x="{x + 20:.0f}" y="98" width="46" height="46" rx="12" fill="{INK}"/>{icon(slug, round(x + 31), 109, 24)}'
-                 f'<text x="{x + 80:.0f}" y="127" class="b" font-weight="800" font-size="18" fill="{INK}">{name}</text>'
-                 f'<text x="{x + 20:.0f}" y="210" class="b" font-weight="800" font-size="54" letter-spacing="-2" fill="{INK}">{num}</text>'
-                 f'<text x="{x + 22:.0f}" y="234" class="m" font-size="12" fill="{INK}" opacity=".75">{lab}</text>'
+                 f'<text x="{x + 80:.0f}" y="127" class="b" font-weight="800" font-size="18" fill="{INK}">{esc(name)}</text>'
+                 f'<text x="{x + 20:.0f}" y="210" class="b" font-weight="800" font-size="54" letter-spacing="-2" fill="{INK}">{esc(num)}</text>'
+                 f'<text x="{x + 22:.0f}" y="234" class="m" font-size="12" fill="{INK}" opacity=".75">{esc(lab)}</text>'
                  f'<rect x="{x + 20:.0f}" y="250" width="{w - 40:.0f}" height="7" rx="3.5" fill="{INK}" opacity=".18"/>'
                  f'<rect x="{x + 20:.0f}" y="250" width="{(w - 40) * fr:.0f}" height="7" rx="3.5" fill="{INK}" class="grow" style="animation-delay:{.6 + k * .1:.2f}s"/></g></g>')
     css = ".hover{animation:hover 5s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-5px)}}"
     doc("10-coding.svg", W, H, body, css, fonts=("b7", "b8", "mo"))
 
 
-# ─────────── 11 · FEATURED PROJECT CARDS ───────────
+# ─────────── 11 · PINNED PROJECT CARDS ───────────
 REPOS = [
-    ("Solar Survey Platform", "Full-stack solar site survey platform with AI assistant, capacity/ROI estimates, analytics & PDF export.", "JavaScript", "#f1e05a", ["react", "vite", "nodedotjs", "googlegemini"], TANG),
-    ("MF Portfolio", "Mutual fund portfolio tracking dashboard for investment visibility, financial insights & clean data presentation.", "JavaScript", "#f1e05a", ["react", "vite", "javascript", "css"], BUTTER),
+    ("LandSafe-AI", "Python-based AI project — click to explore architecture, code, and documentation on GitHub.", "Python", "#3572A5", ["python", "googlegemini", "git"], TANG),
+    ("LeafLens", "Offline-first, multilingual AI crop disease diagnosis & agronomist support with AI vision and Gemini chat.", "TypeScript", "#3178c6", ["typescript", "react", "googlegemini", "vite"], SAGE),
+    ("OmniSurv-AI", "Multimodal intelligent CCTV forensic & event intelligence system powered by AI and computer vision.", "Python", "#3572A5", ["python", "googlegemini", "ollama", "docker"], BUTTER),
+    ("RecoverAI", "Intelligent revenue recovery agent for failed payments, recovery prediction, and automated workflows.", "JavaScript", "#f1e05a", ["javascript", "nodedotjs", "react", "express"], BLUSH),
+    ("VarshaRakshak", "AI/ML early warning and inundation prediction system built for Smart India Hackathon 2026 (SIH 2026).", "TypeScript", "#3178c6", ["typescript", "react", "python", "vite"], TANG),
+    ("VeriShield", "Automated fake social media profile detector combining metadata analysis, NLP, and multimodal LLM reasoning.", "Python", "#3572A5", ["python", "googlegemini", "langchain", "fastapi"], SAGE),
 ]
 
 
@@ -872,12 +876,12 @@ def repos():
                 f'<path d="M34 34h14a3 3 0 0 1 3 3v19h-15a2 2 0 0 0 0 4h15M36 34v22" stroke="{INK}" stroke-width="2"/>'
                 f'<text x="64" y="53" class="b" font-weight="800" font-size="22" fill="{INK}">{esc(name)}</text>'
                 f'<rect x="{76 + tw("b8", name, 22):.0f}" y="35" width="58" height="24" rx="12" stroke="{INK}" stroke-opacity=".4"/>'
-                f'<text x="{105 + tw("b8", name, 22):.0f}" y="52" text-anchor="middle" class="m" font-size="11" fill="{INK}">Live</text>'
+                f'<text x="{105 + tw("b8", name, 22):.0f}" y="52" text-anchor="middle" class="m" font-size="11" fill="{INK}">Public</text>'
                 f'<circle cx="{W - 46}" cy="46" r="18" fill="{INK}"/><path d="M{W - 52} {52}l12 -12M{W - 49} 40h9v9" stroke="{col}" stroke-width="2.2" class="nudge"/>')
         for k, ln in enumerate(lines[:2]):
             body += f'<text x="34" y="{100 + k * 24}" class="b" font-weight="500" font-size="16" fill="{INK}" opacity=".8">{esc(ln)}</text>'
         body += (f'<rect x="28" y="{H - 58}" width="{tw("mo", lang, 13) + 44:.0f}" height="30" rx="15" fill="{INK}"/>'
-                 f'<circle cx="46" cy="{H - 43}" r="6" fill="{lc}"/><text x="60" y="{H - 38.5}" class="m" font-size="13" fill="{TEXT}">{lang}</text>')
+                 f'<circle cx="46" cy="{H - 43}" r="6" fill="{lc}"/><text x="60" y="{H - 38.5}" class="m" font-size="13" fill="{TEXT}">{esc(lang)}</text>')
         x = W - 34 - len(ics) * 38 + 8
         for k, s in enumerate(ics):
             body += f'<g class="pop" style="animation-delay:{.3 + k * .08:.2f}s"><rect x="{x}" y="{H - 62}" width="32" height="32" rx="9" fill="{INK}"/>{icon(s, x + 7, H - 55, 18)}</g>'
@@ -896,7 +900,7 @@ def connect():
         ic = icon(slug, 18, 16, 24) if slug in ICONS else (f'<rect x="18" y="16" width="24" height="24" rx="5" fill="#0A66C2"/>'
                                                            f'<text x="30" y="34" text-anchor="middle" class="b" font-weight="700" font-size="14" fill="#fff">in</text>')
         body = (f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="14" fill="{BG}" stroke="{LINE}"/>{ic}'
-                f'<text x="54" y="34" class="b" font-weight="700" font-size="16" fill="{TEXT}">{lab}</text>'
+                f'<text x="54" y="34" class="b" font-weight="700" font-size="16" fill="{TEXT}">{esc(lab)}</text>'
                 f'<rect x="14" y="{h - 4}" width="{w - 28}" height="3" rx="1.5" fill="{[TANG, BUTTER, SAGE, BLUSH][i % 4]}" class="glow" style="animation-delay:{i * .3:.1f}s"/>')
         css = ".glow{animation:glow 2.1s ease-in-out infinite}@keyframes glow{0%,100%{opacity:.25}50%{opacity:1}}"
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none"><style>'
