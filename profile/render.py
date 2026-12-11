@@ -822,7 +822,7 @@ def coding():
     P = [
         ("leetcode", "LeetCode", "450+", "problems solved", .55, TANG),
         ("codechef", "CodeChef", "300+", "problems solved", .62, BLUSH),
-        ("hackerrank", "HackerRank", "3-star badges", "Himanshu2901", .60, BUTTER),
+        ("hackerrank", "HackerRank", "3-star", "Himanshu2901", .60, BUTTER),
     ]
     body = card(W, H, "Competitive Programming", "LEETCODE · CODECHEF · HACKERRANK")
     w = (W - 64 - 2 * 16) / 3
