@@ -44,7 +44,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/singhhimanshu2901/LandSafe-AI"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="LandSafe-AI" /></a>
+  <a href="https://github.com/singhhimanshu2901/free-llm-router"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="free-llm-router" /></a>
   <a href="https://github.com/singhhimanshu2901/LeafLens"><img src="./profile/cards/11-repo-2.svg" width="49%" alt="LeafLens" /></a>
   <a href="https://github.com/singhhimanshu2901/OmniSurv-AI"><img src="./profile/cards/11-repo-3.svg" width="49%" alt="OmniSurv-AI" /></a>
   <a href="https://github.com/singhhimanshu2901/RecoverAI"><img src="./profile/cards/11-repo-4.svg" width="49%" alt="RecoverAI" /></a>
