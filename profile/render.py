@@ -846,8 +846,7 @@ def coding():
 
 # ─────────── 11 · PINNED PROJECT CARDS ───────────
 REPOS = [
-    ("LandSafe-AI", "Python-based AI project — click to explore architecture, code, and documentation on GitHub.", "Python", "#3572A5", ["python", "googlegemini", "git"], TANG),
-    ("LeafLens", "Offline-first, multilingual AI crop disease diagnosis & agronomist support with AI vision and Gemini chat.", "TypeScript", "#3178c6", ["typescript", "react", "googlegemini", "vite"], SAGE),
+    ("free-llm-router", "Published PyPI fallback router for free-tier LLM APIs (Gemini, Groq, OpenRouter) with automatic rate-limit cooldowns.", "Python", "#3572A5", ["python", "googlegemini", "docker", "git"], TANG),    ("LeafLens", "Offline-first, multilingual AI crop disease diagnosis & agronomist support with AI vision and Gemini chat.", "TypeScript", "#3178c6", ["typescript", "react", "googlegemini", "vite"], SAGE),
     ("OmniSurv-AI", "Multimodal intelligent CCTV forensic & event intelligence system powered by AI and computer vision.", "Python", "#3572A5", ["python", "googlegemini", "ollama", "docker"], BUTTER),
     ("RecoverAI", "Intelligent revenue recovery agent for failed payments, recovery prediction, and automated workflows.", "JavaScript", "#f1e05a", ["javascript", "nodedotjs", "react", "express"], BLUSH),
     ("VarshaRakshak", "AI/ML early warning and inundation prediction system built for Smart India Hackathon 2026 (SIH 2026).", "TypeScript", "#3178c6", ["typescript", "react", "python", "vite"], TANG),
